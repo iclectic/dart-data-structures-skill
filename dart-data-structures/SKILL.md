@@ -36,9 +36,9 @@ British English in prose (`optimisation`, `visualisation`, `behaviour`). Keep Da
 
 See `references/modes.md`. Primary modes: Select, Implement, Analyse, Visualise, Audit, What-if, Counterexample, Benchmark, Flutter-bridge, Verify.
 
-## Labs (vertical slice target)
+## Labs
 
-Six labs — collection membership, ordering/linked hash, queue-stack-buffer, searching, sorting, graph traversal. Scenario JSON lives under `assets/scenarios/` when present. Status: see repository `docs/implementation-status.md`.
+Six flagship laboratories in `assets/scenarios/`: collections decision, binary search invariants, hashing, algorithm race, graph exploration, bug detective. Generate offline HTML with `scripts/generate.mjs`. Status detail: repository `docs/implementation-status.md`.
 
 ## Scripts (Node ESM)
 
@@ -47,14 +47,15 @@ Run from this skill root:
 | Command | Purpose |
 | --- | --- |
 | `node scripts/check-env.mjs` | Node/Dart availability |
+| `node scripts/generate.mjs --gallery --out lab.html` | Self-contained interactive gallery |
+| `node scripts/generate.mjs --scenario binary-search --out binary.html` | Single laboratory |
+| `node scripts/generate.mjs --list` / `--validate` | Catalogue and replay checks |
 | `node scripts/decision.mjs --size 50000 --membership frequent --ordering insertion --keyLookup frequent` | Transparent collection shortlist |
 | `node scripts/audit.mjs <path>` | Heuristic complexity smell scan |
 | `node scripts/whatif.mjs --op contains` | Compare alternatives + test ideas |
 | `node scripts/counterexample.mjs --strategy brokenBubble` | Seeded failing input search |
 | `node scripts/benchmark.mjs` | Run `dds_lab` benchmarks if Dart exists |
 | `node scripts/package-claude-zip.mjs` | Zip skill for Claude upload |
-
-`scripts/generate.mjs` (HTML gallery/lab generator) is owned by the visualisation workstream — skip if absent.
 
 ## Evidence
 

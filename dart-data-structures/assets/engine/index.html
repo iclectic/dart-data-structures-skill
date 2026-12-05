@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dart Data Structures Laboratory</title>
+  <meta name="description" content="Interactive Dart data structures and algorithms laboratory with evidence-backed visualisations.">
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to laboratory</a>
+  <div id="announcement" aria-live="polite"></div>
+  <header class="top">
+    <a class="brand" href="#"><span class="brand-mark">DDS</span><span>Dart Data Structures</span></a>
+    <div class="top-actions">
+      <label class="mode-label"><span>Depth</span>
+        <select id="mode" aria-label="Technical depth">
+          <option value="beginner">Beginner</option>
+          <option value="developer" selected>Developer</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </label>
+      <button id="theme" class="icon-button" type="button" aria-label="Toggle colour theme" title="Theme">◐</button>
+      <button id="presentation" class="icon-button" type="button" aria-label="Presentation mode" title="Present">⛶</button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="rail" aria-label="Laboratories">
+      <div class="rail-inner">
+        <div class="rail-guide">Laboratories</div>
+        <div class="mobile-scenarios">
+          <span>Lab</span>
+          <select id="mobile-scenario" aria-label="Select laboratory"></select>
+        </div>
+        <div id="scenarios"></div>
+        <div class="rail-note">
+          <details open>
+            <summary>Evidence</summary>
+            <p id="evidence">Educational simulation</p>
+          </details>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <section class="hero">
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span>Interactive laboratory</span></div>
+        <h1 id="title">Dart Data Structures</h1>
+        <p id="summary">Select, implement, analyse, visualise and verify Dart collections and algorithms.</p>
+      </section>
+
+      <section class="experiment" aria-label="Experiment controls">
+        <div class="experiment-controls">
+          <label class="experiment-field"><span id="action-label">Experiment</span>
+            <select id="action" aria-label="Choose experiment"></select>
+          </label>
+          <div id="inputs"></div>
+          <button id="run" class="primary" type="button"><span id="run-label">Run experiment</span></button>
+          <button id="compare-toggle" type="button" hidden>Compare</button>
+        </div>
+      </section>
+
+      <section class="workspace" data-has-source="true">
+        <article class="panel graph-panel">
+          <div class="panel-head">
+            <h2>Diagram</h2>
+            <div class="compact-actions">
+              <button id="export-svg" class="icon-button" type="button" title="Export SVG">SVG</button>
+            </div>
+          </div>
+          <div class="graph-view" id="graph-view">
+            <div id="graph"></div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </article>
+
+        <article class="panel timeline-panel">
+          <div class="panel-head"><h2>Timeline</h2></div>
+          <div class="timeline-events" id="timeline"></div>
+          <label class="seek"><span class="sr-only">Seek</span>
+            <input id="seek" type="range" min="0" max="0" value="0">
+          </label>
+          <div class="transport">
+            <div class="transport-buttons">
+              <button id="reset" type="button" aria-label="Reset">⟲</button>
+              <button id="prev" type="button" aria-label="Step backwards">⏮</button>
+              <button id="play" class="primary" type="button" aria-label="Play or pause">Play</button>
+              <button id="next" type="button" aria-label="Step forwards">⏭</button>
+            </div>
+            <label class="speed">Speed
+              <select id="speed" aria-label="Playback speed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+          <div class="explanation">
+            <div class="step-kind" id="step-kind">Setup</div>
+            <h3 id="step-title">Ready</h3>
+            <p id="step-text"></p>
+          </div>
+          <div class="inspected" id="inspected"></div>
+        </article>
+
+        <article class="panel source-panel">
+          <div class="panel-head">
+            <h2 id="source-title">Dart source</h2>
+            <button id="copy-code" type="button">Copy</button>
+          </div>
+          <div class="file-tabs" id="file-tabs"></div>
+          <div class="code-context" id="code-context">Synchronised with the active step. This is a browser simulation of the Dart algorithm, not a live Dart VM.</div>
+          <div class="code" id="code" tabindex="0" aria-label="Source code"></div>
+        </article>
+      </section>
+
+      <section class="lower">
+        <article class="panel">
+          <div class="panel-head"><h2>Facts &amp; counters</h2>
+            <label class="mode-label">Filter
+              <select id="filter" aria-label="Filter events"><option value="all">All events</option></select>
+            </label>
+          </div>
+          <dl class="facts" id="facts"></dl>
+          <div id="log"></div>
+        </article>
+        <div id="learning"></div>
+      </section>
+
+      <footer id="footer">Educational simulation · Dart excerpts are for inspection. Values and counters describe this replay.</footer>
+    </main>
+  </div>
+  <!-- MODULES -->
+</body>
+</html>

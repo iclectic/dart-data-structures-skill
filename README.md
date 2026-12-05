@@ -57,9 +57,27 @@ Clone this repository and point your agent host at `dart-data-structures/`. A pu
 - “Compare `List.contains` vs `Set.contains` and suggest tests — do not invent benchmark numbers.”
 - “Explain binary search assumptions before I call it on this list.”
 
-## Labs
+## Laboratories
 
-Six laboratory themes (membership, ordering, queues/buffers, searching, sorting, graphs). Scenario assets and the HTML generator are owned by the visualisation vertical slice under `dart-data-structures/assets/` — see [docs/implementation-status.md](docs/implementation-status.md).
+Offline gallery (no backend, no CDN):
+
+```bash
+cd dart-data-structures
+node scripts/generate.mjs --gallery --out ../docs/gallery/index.html
+```
+
+Open [`docs/gallery/index.html`](docs/gallery/index.html) or the pre-built files under [`docs/gallery/labs/`](docs/gallery/labs/).
+
+| Laboratory | Id |
+| --- | --- |
+| Dart Collection Decision Laboratory | `collections-decision` |
+| Binary Search and Invariants | `binary-search` |
+| The Hashing Laboratory | `hashing` |
+| Algorithm Race | `algorithm-race` |
+| Graph Exploration Laboratory | `graph-exploration` |
+| The Algorithm Bug Detective | `bug-detective` |
+
+See [docs/implementation-status.md](docs/implementation-status.md) for completed versus planned work.
 
 ## Evidence philosophy
 
@@ -82,7 +100,15 @@ Skill references live under [`dart-data-structures/references/`](dart-data-struc
 
 ## Screenshots
 
-_Screenshots will be added from real captures of the laboratory gallery and decision tooling. No placeholder marketing images are fabricated here._
+Real captures from the interactive gallery:
+
+![Gallery landing](docs/media/gallery-landing.png)
+
+![Binary search laboratory](docs/media/binary-search.png)
+
+![Graph BFS laboratory](docs/media/graph-bfs.png)
+
+![Hashing laboratory](docs/media/hashing.png)
 
 ## Licence
 

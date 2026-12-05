@@ -1,0 +1,29 @@
+{
+  "name": "dart-data-structures",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Agent skill for Dart data structures, algorithms, visualisation and verification",
+  "engines": {
+    "node": ">=22"
+  },
+  "imports": {
+    "#core": "./assets/engine/core.mjs",
+    "#diagram": "./assets/engine/diagram.mjs",
+    "#app": "./assets/engine/app.mjs",
+    "#model": "./assets/scenarios/model.mjs",
+    "#catalog": "./assets/scenarios/index.mjs",
+    "#lab-collections": "./assets/scenarios/lab-collections.mjs",
+    "#lab-binary-search": "./assets/scenarios/lab-binary-search.mjs",
+    "#lab-hashing": "./assets/scenarios/lab-hashing.mjs",
+    "#lab-race": "./assets/scenarios/lab-race.mjs",
+    "#lab-graph": "./assets/scenarios/lab-graph.mjs",
+    "#lab-bug": "./assets/scenarios/lab-bug.mjs"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "gallery": "node scripts/generate.mjs --gallery --out ../docs/gallery/index.html",
+    "test": "node --test ../test/*.test.mjs",
+    "check-env": "node scripts/check-env.mjs"
+  }
+}
