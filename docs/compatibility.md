@@ -62,7 +62,7 @@ dart-data-structures/
 
 | Method | Detail | Status |
 | --- | --- | --- |
-| skills.sh | Follow skills.sh install instructions for a local skill path or published entry when one exists. Catalogue presence is **not claimed** as of this research date. | **Documented / unverified catalogue listing** |
+| skills.sh | `npx skills add iclectic/dart-data-structures-skill --skill dart-data-structures` | **Documented** |
 | Manual | Clone the repo; point the host at `dart-data-structures/`. | **Documented** |
 
 ## Toolchain requirements

@@ -1,6 +1,6 @@
 # Memory and references
 
-Dart values are references to objects (except for typed data / primitives at the language model level). Agents should teach aliasing explicitly — inspiration from tools like Python Tutor’s pedagogy, without claiming identical visualisation.
+Dart values are references to objects (except for typed data / primitives at the language model level). Agents should teach aliasing explicitly with clear diagrams and before/after states.
 
 ## Aliasing
 

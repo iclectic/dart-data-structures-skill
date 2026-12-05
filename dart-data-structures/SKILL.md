@@ -80,4 +80,3 @@ Label claims: theoretical / documented / simulated / statically inferred / exper
 
 - Prefer `dds_lab` tests and suggested regression tests from counterexamples.
 - Auditor findings are **statically inferred**, not proof of jank.
-- Inspiration (independent codebase): flutter-state-visualiser-skill (MIT) — adapted event-replay + HTML packaging concepts only.

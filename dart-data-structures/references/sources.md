@@ -29,18 +29,9 @@ Pub pages:
 - https://pub.dev/packages/benchmark_harness
 - https://pub.dev/packages/test
 
-## Inspiration (not a code dependency)
+## Related Dart agent skills
 
-- flutter-state-visualiser-skill (MIT): https://github.com/iclectic/flutter-state-visualiser-skill  
-  Concepts evaluated: adapted event-replay + HTML packaging; independent DSA engine.
-
-## Pedagogy / landscape (research date 5 December 2026)
-
-- https://visualgo.net
-- https://algorithm-visualizer.org
-- https://pythontutor.com
-- https://github.com/dart-lang/skills
-- https://skills.sh
+- Dart team agent skills: https://github.com/dart-lang/skills
 
 ## Licence
 

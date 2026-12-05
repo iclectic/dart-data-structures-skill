@@ -71,19 +71,9 @@ References distinguish:
 
 Agents must not treat teaching models as drop-in replacements for production SDK types without stating the difference.
 
-## Relation to flutter-state-visualiser-skill (FSV)
+## Visualisation assets
 
-DDS is **inspired by** [flutter-state-visualiser-skill](https://github.com/iclectic/flutter-state-visualiser-skill) (MIT) and remains an **independent codebase**.
-
-| Aspect | Reuse evaluation |
-| --- | --- |
-| Event-replay thinking | **Adapted** — DSA steps/actions instead of Flutter state events |
-| Self-contained HTML packaging | **Adapted** — gallery / lab HTML artifacts |
-| Progressive disclosure / agent modes | **Adapted** — DSA-specific mode set |
-| Visual domain model | **New** — collection/algorithm diagrams, not widget trees |
-| Implementation | **Independent** — do not copy FSV engine code into DDS assets |
-
-Do not overwrite `assets/engine` or `assets/scenarios` when documenting; those are owned by the visualisation vertical slice.
+The laboratory engine and scenarios live under `assets/engine` and `assets/scenarios`. Treat them as part of this skill’s product surface: extend carefully, keep diagrams tied to real algorithm steps, and keep generated HTML self-contained.
 
 ## Control flow (typical agent session)
 
@@ -97,6 +87,5 @@ Do not overwrite `assets/engine` or `assets/scenarios` when documenting; those a
 
 ## Non-goals
 
-- Replacing Visualgo / Algorithm Visualizer / Python Tutor for general pedagogy.
 - Shipping fabricated benchmark numbers or screenshots.
 - Silent merging of PRs or publishing packages without human authorisation (see `docs/maintenance.md`).

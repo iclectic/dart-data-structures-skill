@@ -5,37 +5,26 @@
 
 ## Context
 
-The Dart Data Structures skill needs step-wise visualisation of collections and algorithms for humans and coding agents. A related project, [flutter-state-visualiser-skill](https://github.com/iclectic/flutter-state-visualiser-skill) (MIT), demonstrates agent-friendly **event-replay** ideas and **self-contained HTML** packaging for Flutter state timelines.
-
-DDS could either:
-
-1. Force-reuse the FSV engine as a hard dependency, or
-2. Build an independent DSA-oriented engine that only adapts proven packaging concepts.
+The Dart Data Structures skill needs step-wise visualisation of collections and algorithms for humans and coding agents. Artifacts must work offline, travel with the skill, and stay usable when an agent writes HTML to disk for the user to open in a browser.
 
 ## Decision
 
 Ship a **browser-native, self-contained HTML** visualisation approach with a **Node generator** that assembles engine assets + scenario definitions into openable HTML artifacts.
 
-Do **not** force the FSV engine into DDS. Evaluate FSV for conceptual reuse only:
-
-- **Adapted:** event-replay / step timelines; HTML packaging for offline preview and galleries.
-- **New:** DSA diagram model (arrays, hash buckets, trees, graphs, queues) and an independent codebase under `assets/engine`.
-- **Independent:** no verbatim engine fork presented as original DDS work; attribute inspiration in README and docs.
+The engine is DSA-specific: arrays, hash buckets, trees, graphs, queues, timelines, and synchronised Dart source highlighting. It does not depend on an external visualiser service or on another skill’s runtime.
 
 ## Consequences
 
 ### Positive
 
-- Labs run in any modern browser without a Flutter runtime.
-- Agents can open a single HTML file as an artifact.
-- DSA visual vocabulary is not constrained by widget-tree timelines.
-- Licensing remains clear (MIT inspiration with independent implementation).
+- Agents can generate a single HTML file the user can open without a backend.
+- Gallery publishing (for example GitHub Pages) stays straightforward.
+- Diagram semantics match data-structure teaching, not an unrelated product domain.
 
 ### Negative / trade-offs
 
-- No automatic feature parity with FSV’s Flutter-specific visualisations.
-- Generator (`scripts/generate.mjs`) and engine assets must be maintained in this repo’s visualisation workstream.
-- Hosts without Node cannot regenerate HTML (prebuilt artifacts can still be committed later).
+- The browser replay is an educational simulation unless a run is explicitly labelled as measured Dart execution.
+- Large scenario sets increase package size; progressive disclosure in `SKILL.md` keeps agent context lean.
 
 ### Neutral
 
@@ -45,7 +34,6 @@ Do **not** force the FSV engine into DDS. Evaluate FSV for conceptual reuse only
 
 | Alternative | Why not chosen |
 | --- | --- |
-| Embed FSV engine directly | Wrong domain model; coupling and fork risk |
 | Server-rendered only | Poor offline / agent artifact story |
 | Dart-only renderer | Harder for agents that already run Node packaging scripts; browser HTML remains the lowest-friction viewer |
-| Depend on Visualgo / remote sites | Not agent-portable; not Dart-labelled; network and attribution constraints |
+| Depend on remote third-party visualiser sites | Not agent-portable; not Dart-labelled; needs network access |

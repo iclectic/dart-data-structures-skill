@@ -1,6 +1,6 @@
 # Scenario format
 
-DSA visualisation scenarios adapt **event-replay** and packaging ideas evaluated from flutter-state-visualiser-skill, with a **new** schema for structures and algorithms. Scenarios live under `assets/scenarios/` (owned by the visualisation workstream).
+DSA visualisation scenarios define structure, actions, and timeline steps for the laboratory generator. Scenarios live under `assets/scenarios/`.
 
 ## Design principles
 
@@ -61,8 +61,7 @@ DSA visualisation scenarios adapt **event-replay** and packaging ideas evaluated
   },
   "meta": {
     "lab": 1,
-    "tags": ["membership", "flutter-ui-isolate"],
-    "fsvInspiration": "adapted-event-replay"
+    "tags": ["membership", "flutter-ui-isolate"]
   }
 }
 ```

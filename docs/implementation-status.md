@@ -6,7 +6,7 @@ Status labels: **completed**, **partial**, **unverified**, **planned**.
 
 ## Completed
 
-- Competitive analysis and architecture / ADR documentation (British English).
+- Architecture, evidence model, and ADR documentation (British English).
 - Canonical skill package `dart-data-structures/` with standards-compliant `SKILL.md`.
 - Progressive references for collections, algorithms, modes, decision engine, auditor, counterexamples, benchmarking, memory/aliasing, sources.
 - Node scripts: `check-env`, `decision`, `audit`, `whatif`, `counterexample`, `benchmark`, `package-claude-zip`, `generate`.
