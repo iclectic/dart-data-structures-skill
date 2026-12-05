@@ -1,0 +1,73 @@
+# GitHub Pages gallery publish (draft path).
+# Enabling GitHub Pages on the repository requires human authorisation and is
+# NOT claimed as activated merely because this workflow file exists.
+# See docs/maintenance.md and docs/implementation-status.md.
+
+name: pages-gallery
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - 'dart-data-structures/assets/**'
+      - 'dart-data-structures/scripts/generate.mjs'
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build gallery HTML artifact
+        working-directory: dart-data-structures
+        run: |
+          mkdir -p ../_site/gallery
+          if [ -f scripts/generate.mjs ]; then
+            node scripts/generate.mjs --out ../_site/gallery || true
+          fi
+          if [ ! -f ../_site/gallery/index.html ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          Path("../_site/gallery/index.html").write_text("""<!DOCTYPE html>
+          <html lang="en-GB">
+          <head>
+            <meta charset="utf-8" />
+            <title>Dart Data Structures — Gallery</title>
+          </head>
+          <body>
+            <h1>Dart Data Structures gallery</h1>
+            <p>Laboratory HTML artifacts will appear here when the visualisation generator and scenarios are available.</p>
+            <p>Screenshots and timings are not fabricated. Enabling GitHub Pages requires authorisation.</p>
+          </body>
+          </html>
+          """, encoding="utf-8")
+          PY
+          fi
+          cp ../README.md ../_site/README.md 2>/dev/null || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

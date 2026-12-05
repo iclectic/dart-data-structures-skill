@@ -1,0 +1,40 @@
+# Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+doc/api/
+*.iml
+*.ipr
+*.iws
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+
+# Packaging / local artifacts
+*.zip
+_site/
+.firebase/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Coverage / test dumps
+coverage/
+.test_coverage.dart
+
+# Env / secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,19 @@
+name: dds_lab
+description: >
+  Educational Dart implementations of classic searching, sorting, data
+  structures, and graph algorithms for laboratory and teaching use.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  collection: ^1.19.0
+  benchmark_harness: ^2.3.1
+
+dev_dependencies:
+  test: ^1.25.8
+
+executables:
+  verify: verify

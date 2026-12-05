@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  node-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Smoke-test agent scripts
+        working-directory: dart-data-structures
+        run: |
+          node scripts/check-env.mjs
+          node scripts/decision.mjs --size 50000 --membership frequent --ordering insertion --keyLookup frequent
+          node scripts/whatif.mjs --op contains
+          node scripts/counterexample.mjs --strategy brokenBubble --seed 42
+          node scripts/audit.mjs tools/dds_lab/lib/dds_lab.dart
+
+  dart-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.2
+      - name: Pub get and test
+        working-directory: dart-data-structures/tools/dds_lab
+        run: |
+          dart pub get
+          dart test
+      - name: Optional benchmarks (non-gating figures)
+        working-directory: dart-data-structures
+        run: node scripts/benchmark.mjs
